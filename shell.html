@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#05070f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>SHADOW BLADE — ظل السيف</title>
+<link rel="icon" href="data:,">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  width: 100%;
+  height: 100%;
+  background: #05070f;
+  overflow: hidden;
+  position: fixed;
+  overscroll-behavior: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: none;
+  font-family: "Courier New", monospace;
+}
+
+#wrap {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(ellipse at 50% 40%, #101a2e 0%, #05070f 70%);
+}
+
+canvas#game {
+  display: block;
+  image-rendering: pixelated;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+  touch-action: none;
+  background: #05070f;
+  box-shadow: 0 0 40px rgba(80, 190, 255, 0.10), 0 0 4px rgba(0, 0, 0, 0.8);
+}
+
+#rotate {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #05070f;
+  color: #9fe6ff;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  text-align: center;
+}
+#rotate .ricon { font-size: 44px; margin-bottom: 14px; animation: spin 2s ease-in-out infinite; }
+#rotate .rtxt { font-size: 17px; line-height: 1.7; letter-spacing: 0.5px; }
+#rotate .rtxt span { font-size: 12px; color: #4d7f9c; letter-spacing: 2px; }
+@keyframes spin { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(90deg); } }
+
+@media (orientation: portrait) {
+  #rotate { display: flex; }
+}
+
+#nameInput {
+  position: fixed;
+  left: -9999px;
+  top: 0;
+  width: 10px;
+  height: 10px;
+  opacity: 0;
+  border: 0;
+  background: transparent;
+  color: transparent;
+  font-size: 16px;
+}
+
+</style>
+</head>
+<body>
+<input id="nameInput" autocomplete="off" maxlength="12" inputmode="text" aria-label="profile name">
+<div id="wrap"><canvas id="game" width="640" height="360"></canvas></div>
+<div id="rotate"><div class="rbox"><div class="ricon">⟳</div><div class="rtxt">لُف الموبايل بالعرض<br><span>Rotate your device</span></div></div></div>
+<script>
+(function(){
+  var parts=["p0.js","p1.js","p2.js","p3.js","p4.js","p5.js"];
+  var src='';
+  for (var i=0;i<parts.length;i++){
+    var x=new XMLHttpRequest();
+    x.open('GET',parts[i],false);
+    x.send(null);
+    src+=x.responseText;
+  }
+  document.write('<scr'+'ipt>'+src+'<\/scr'+'ipt>');
+})();
+</script>
+</body>
+</html>
